@@ -1,0 +1,22 @@
+running develop
+running egg_info
+creating ur_dual_sim.egg-info
+writing ur_dual_sim.egg-info/PKG-INFO
+writing dependency_links to ur_dual_sim.egg-info/dependency_links.txt
+writing requirements to ur_dual_sim.egg-info/requires.txt
+writing top-level names to ur_dual_sim.egg-info/top_level.txt
+writing manifest file 'ur_dual_sim.egg-info/SOURCES.txt'
+reading manifest file 'ur_dual_sim.egg-info/SOURCES.txt'
+writing manifest file 'ur_dual_sim.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/ur-dual-sim.egg-link (link to .)
+
+Installed /home/vatsal/ros2_ws/build/ur_dual_sim
+running symlink_data
+creating /home/vatsal/ros2_ws/install/ur_dual_sim/share/ament_index
+creating /home/vatsal/ros2_ws/install/ur_dual_sim/share/ament_index/resource_index
+creating /home/vatsal/ros2_ws/install/ur_dual_sim/share/ament_index/resource_index/packages
+symbolically linking /home/vatsal/ros2_ws/build/ur_dual_sim/resource/ur_dual_sim -> /home/vatsal/ros2_ws/install/ur_dual_sim/share/ament_index/resource_index/packages
+symbolically linking /home/vatsal/ros2_ws/build/ur_dual_sim/package.xml -> /home/vatsal/ros2_ws/install/ur_dual_sim/share/ur_dual_sim
+creating /home/vatsal/ros2_ws/install/ur_dual_sim/share/ur_dual_sim/launch
+symbolically linking /home/vatsal/ros2_ws/build/ur_dual_sim/launch/dual_ur.launch.py -> /home/vatsal/ros2_ws/install/ur_dual_sim/share/ur_dual_sim/launch

@@ -1,0 +1,188 @@
+[0.016s] Invoking command in '/home/vatsal/ros2_ws/build/ur_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/vatsal/ros2_ws/src/Universal_Robots_ROS2_Description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/vatsal/ros2_ws/install/ur_description
+[0.225s] -- The C compiler identification is GNU 13.3.0
+[0.401s] -- The CXX compiler identification is GNU 13.3.0
+[0.437s] -- Detecting C compiler ABI info
+[0.557s] -- Detecting C compiler ABI info - done
+[0.566s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.566s] -- Detecting C compile features
+[0.568s] -- Detecting C compile features - done
+[0.580s] -- Detecting CXX compiler ABI info
+[0.692s] -- Detecting CXX compiler ABI info - done
+[0.700s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.701s] -- Detecting CXX compile features
+[0.701s] -- Detecting CXX compile features - done
+[0.717s] -- Found ament_cmake: 2.5.3 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.891s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[1.024s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[1.095s] -- Found ament_cmake_pytest: 2.5.3 (/opt/ros/jazzy/share/ament_cmake_pytest/cmake)
+[2.192s] -- Configuring done (2.1s)
+[2.194s] -- Generating done (0.0s)
+[2.197s] -- Build files have been written to: /home/vatsal/ros2_ws/build/ur_description
+[2.199s] Invoked command in '/home/vatsal/ros2_ws/build/ur_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/vatsal/ros2_ws/src/Universal_Robots_ROS2_Description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/vatsal/ros2_ws/install/ur_description
+[2.200s] Invoking command in '/home/vatsal/ros2_ws/build/ur_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/vatsal/ros2_ws/build/ur_description -- -j5 -l5
+[2.241s] Invoked command in '/home/vatsal/ros2_ws/build/ur_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/vatsal/ros2_ws/build/ur_description -- -j5 -l5
+[2.250s] Invoking command in '/home/vatsal/ros2_ws/build/ur_description': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/vatsal/ros2_ws/build/ur_description
+[2.258s] -- Install configuration: ""
+[2.258s] -- Execute custom install script
+[2.259s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/initial_positions.yaml
+[2.268s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur10/default_kinematics.yaml
+[2.276s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur10/joint_limits.yaml
+[2.284s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur10/physical_parameters.yaml
+[2.293s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur10/visual_parameters.yaml
+[2.301s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur10e/default_kinematics.yaml
+[2.310s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur10e/joint_limits.yaml
+[2.318s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur10e/physical_parameters.yaml
+[2.329s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur10e/visual_parameters.yaml
+[2.338s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur16e/default_kinematics.yaml
+[2.347s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur16e/joint_limits.yaml
+[2.357s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur16e/physical_parameters.yaml
+[2.366s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur16e/visual_parameters.yaml
+[2.375s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur20/default_kinematics.yaml
+[2.385s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur20/joint_limits.yaml
+[2.393s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur20/physical_parameters.yaml
+[2.402s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur20/visual_parameters.yaml
+[2.412s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur3/default_kinematics.yaml
+[2.421s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur3/joint_limits.yaml
+[2.431s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur3/physical_parameters.yaml
+[2.441s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur3/visual_parameters.yaml
+[2.451s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur3e/default_kinematics.yaml
+[2.460s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur3e/joint_limits.yaml
+[2.471s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur3e/physical_parameters.yaml
+[2.485s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur3e/visual_parameters.yaml
+[2.499s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur5/default_kinematics.yaml
+[2.524s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur5/joint_limits.yaml
+[2.537s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur5/physical_parameters.yaml
+[2.546s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur5/visual_parameters.yaml
+[2.556s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur5e/default_kinematics.yaml
+[2.564s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur5e/joint_limits.yaml
+[2.573s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur5e/physical_parameters.yaml
+[2.581s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/config/ur5e/visual_parameters.yaml
+[2.590s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/launch/view_ur.launch.py
+[2.600s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/collision/base.stl
+[2.612s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/collision/forearm.stl
+[2.620s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/collision/shoulder.stl
+[2.632s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/collision/upperarm.stl
+[2.642s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/collision/wrist1.stl
+[2.651s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/collision/wrist2.stl
+[2.660s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/collision/wrist3.stl
+[2.669s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/visual/base.dae
+[2.677s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/visual/forearm.dae
+[2.686s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/visual/shoulder.dae
+[2.695s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/visual/upperarm.dae
+[2.703s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/visual/wrist1.dae
+[2.712s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/visual/wrist2.dae
+[2.721s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10/visual/wrist3.dae
+[2.731s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/collision/base.stl
+[2.742s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/collision/forearm.stl
+[2.753s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/collision/shoulder.stl
+[2.765s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/collision/upperarm.stl
+[2.776s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/collision/wrist1.stl
+[2.786s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/collision/wrist2.stl
+[2.795s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/collision/wrist3.stl
+[2.811s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/visual/base.dae
+[2.820s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/visual/forearm.dae
+[2.831s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/visual/shoulder.dae
+[2.843s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/visual/upperarm.dae
+[2.854s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/visual/wrist1.dae
+[2.866s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/visual/wrist2.dae
+[2.876s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur10e/visual/wrist3.dae
+[2.886s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur16e/collision/forearm.stl
+[2.896s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur16e/collision/upperarm.stl
+[2.907s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur16e/visual/forearm.dae
+[2.918s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur16e/visual/upperarm.dae
+[2.929s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/LICENSE.txt
+[2.941s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/collision/base.stl
+[2.951s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/collision/forearm.stl
+[2.962s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/collision/shoulder.stl
+[2.973s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/collision/upperarm.stl
+[2.985s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/collision/wrist1.stl
+[2.994s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/collision/wrist2.stl
+[3.003s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/collision/wrist3.stl
+[3.011s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/visual/UR20_DIFF_8bit_2K.png
+[3.021s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/visual/base.dae
+[3.033s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/visual/forearm.dae
+[3.043s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/visual/shoulder.dae
+[3.054s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/visual/upperarm.dae
+[3.065s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/visual/wrist1.dae
+[3.097s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/visual/wrist2.dae
+[3.106s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur20/visual/wrist3.dae
+[3.113s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/collision/base.stl
+[3.123s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/collision/forearm.stl
+[3.133s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/collision/shoulder.stl
+[3.144s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/collision/upperarm.stl
+[3.154s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/collision/wrist1.stl
+[3.163s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/collision/wrist2.stl
+[3.173s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/collision/wrist3.stl
+[3.182s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/visual/base.dae
+[3.192s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/visual/forearm.dae
+[3.202s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/visual/shoulder.dae
+[3.211s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/visual/upperarm.dae
+[3.222s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/visual/wrist1.dae
+[3.231s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/visual/wrist2.dae
+[3.242s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3/visual/wrist3.dae
+[3.251s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/collision/base.stl
+[3.267s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/collision/forearm.stl
+[3.276s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/collision/shoulder.stl
+[3.285s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/collision/upperarm.stl
+[3.294s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/collision/wrist1.stl
+[3.304s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/collision/wrist2.stl
+[3.313s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/collision/wrist3.stl
+[3.326s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/visual/base.dae
+[3.337s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/visual/forearm.dae
+[3.353s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/visual/shoulder.dae
+[3.361s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/visual/upperarm.dae
+[3.371s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/visual/wrist1.dae
+[3.381s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/visual/wrist2.dae
+[3.391s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur3e/visual/wrist3.dae
+[3.401s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/collision/base.stl
+[3.409s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/collision/forearm.stl
+[3.418s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/collision/shoulder.stl
+[3.426s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/collision/upperarm.stl
+[3.435s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/collision/wrist1.stl
+[3.444s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/collision/wrist2.stl
+[3.455s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/collision/wrist3.stl
+[3.465s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/visual/base.dae
+[3.476s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/visual/forearm.dae
+[3.485s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/visual/shoulder.dae
+[3.493s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/visual/upperarm.dae
+[3.501s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/visual/wrist1.dae
+[3.510s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/visual/wrist2.dae
+[3.521s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5/visual/wrist3.dae
+[3.529s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/collision/base.stl
+[3.538s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/collision/forearm.stl
+[3.547s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/collision/shoulder.stl
+[3.555s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/collision/upperarm.stl
+[3.563s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/collision/wrist1.stl
+[3.572s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/collision/wrist2.stl
+[3.580s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/collision/wrist3.stl
+[3.589s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/visual/base.dae
+[3.597s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/visual/forearm.dae
+[3.605s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/visual/shoulder.dae
+[3.614s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/visual/upperarm.dae
+[3.622s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/visual/wrist1.dae
+[3.630s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/visual/wrist2.dae
+[3.640s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/meshes/ur5e/visual/wrist3.dae
+[3.649s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/rviz/view_robot.rviz
+[3.658s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/urdf/inc/ur_common.xacro
+[3.666s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/urdf/inc/ur_transmissions.xacro
+[3.675s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/urdf/ur.ros2_control.xacro
+[3.683s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/urdf/ur.urdf.xacro
+[3.692s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/urdf/ur_macro.xacro
+[3.700s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/test/test_ur_urdf_xacro.py
+[3.708s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/test/test_view_ur_launch.py
+[3.717s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ament_index/resource_index/package_run_dependencies/ur_description
+[3.726s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ament_index/resource_index/parent_prefix_path/ur_description
+[3.735s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/environment/ament_prefix_path.sh
+[3.745s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/environment/ament_prefix_path.dsv
+[3.754s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/environment/path.sh
+[3.763s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/environment/path.dsv
+[3.773s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/local_setup.bash
+[3.781s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/local_setup.sh
+[3.789s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/local_setup.zsh
+[3.798s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/local_setup.dsv
+[3.807s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/package.dsv
+[3.815s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ament_index/resource_index/packages/ur_description
+[3.823s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/cmake/ur_descriptionConfig.cmake
+[3.831s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/cmake/ur_descriptionConfig-version.cmake
+[3.842s] -- Symlinking: /home/vatsal/ros2_ws/install/ur_description/share/ur_description/package.xml
+[3.853s] Invoked command in '/home/vatsal/ros2_ws/build/ur_description' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/vatsal/ros2_ws/build/ur_description

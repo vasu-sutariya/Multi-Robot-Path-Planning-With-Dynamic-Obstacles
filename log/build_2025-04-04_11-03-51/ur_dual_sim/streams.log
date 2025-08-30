@@ -1,0 +1,17 @@
+[1.786s] Invoking command in '/home/vatsal/ros2_ws/build/ur_dual_sim': AMENT_PREFIX_PATH=/home/vatsal/ros2_ws/install/ur_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/vatsal/ros2_ws/install/ur_description:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/vatsal/ros2_ws/build/ur_dual_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/vatsal/ros2_ws/build/ur_dual_sim/build --no-deps symlink_data
+[2.374s] running develop
+[2.825s] running egg_info
+[2.867s] writing ur_dual_sim.egg-info/PKG-INFO
+[2.868s] writing dependency_links to ur_dual_sim.egg-info/dependency_links.txt
+[2.868s] writing entry points to ur_dual_sim.egg-info/entry_points.txt
+[2.868s] writing requirements to ur_dual_sim.egg-info/requires.txt
+[2.869s] writing top-level names to ur_dual_sim.egg-info/top_level.txt
+[2.954s] reading manifest file 'ur_dual_sim.egg-info/SOURCES.txt'
+[2.966s] writing manifest file 'ur_dual_sim.egg-info/SOURCES.txt'
+[3.002s] running build_ext
+[3.002s] Creating /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/ur-dual-sim.egg-link (link to .)
+[3.003s] Installing move_robots script to /home/vatsal/ros2_ws/install/ur_dual_sim/bin
+[3.003s] 
+[3.003s] Installed /home/vatsal/ros2_ws/build/ur_dual_sim
+[3.004s] running symlink_data
+[3.038s] Invoked command in '/home/vatsal/ros2_ws/build/ur_dual_sim' returned '0': AMENT_PREFIX_PATH=/home/vatsal/ros2_ws/install/ur_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/vatsal/ros2_ws/install/ur_description:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/vatsal/ros2_ws/build/ur_dual_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/vatsal/ros2_ws/build/ur_dual_sim/build --no-deps symlink_data

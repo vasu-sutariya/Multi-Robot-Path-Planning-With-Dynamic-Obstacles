@@ -1,0 +1,17 @@
+[1.031s] Invoking command in '/home/vatsal/ros2_ws/build/ur_dual_sim': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/vatsal/ros2_ws/build/ur_dual_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/vatsal/ros2_ws/build/ur_dual_sim/build --no-deps symlink_data
+[1.468s] running develop
+[1.783s] running egg_info
+[1.815s] writing ur_dual_sim.egg-info/PKG-INFO
+[1.815s] writing dependency_links to ur_dual_sim.egg-info/dependency_links.txt
+[1.816s] writing entry points to ur_dual_sim.egg-info/entry_points.txt
+[1.816s] writing requirements to ur_dual_sim.egg-info/requires.txt
+[1.816s] writing top-level names to ur_dual_sim.egg-info/top_level.txt
+[1.880s] reading manifest file 'ur_dual_sim.egg-info/SOURCES.txt'
+[1.880s] writing manifest file 'ur_dual_sim.egg-info/SOURCES.txt'
+[1.914s] running build_ext
+[1.915s] Creating /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/ur-dual-sim.egg-link (link to .)
+[1.915s] Installing move_robots script to /home/vatsal/ros2_ws/install/ur_dual_sim/bin
+[1.916s] 
+[1.916s] Installed /home/vatsal/ros2_ws/build/ur_dual_sim
+[1.916s] running symlink_data
+[1.950s] Invoked command in '/home/vatsal/ros2_ws/build/ur_dual_sim' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/vatsal/ros2_ws/build/ur_dual_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/vatsal/ros2_ws/build/ur_dual_sim/build --no-deps symlink_data

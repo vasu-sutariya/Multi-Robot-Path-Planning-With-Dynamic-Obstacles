@@ -1,0 +1,10 @@
+[1.900s] Invoking command in '/home/vatsal/ros2_ws/build/ur_dual_sim': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/vatsal/ros2_ws/build/ur_dual_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/vatsal/ros2_ws/build/ur_dual_sim/build --no-deps symlink_data
+[2.629s] running develop
+[3.087s] running egg_info
+[3.127s] writing ur_dual_sim.egg-info/PKG-INFO
+[3.128s] writing dependency_links to ur_dual_sim.egg-info/dependency_links.txt
+[3.132s] writing entry points to ur_dual_sim.egg-info/entry_points.txt
+[3.132s] writing requirements to ur_dual_sim.egg-info/requires.txt
+[3.132s] writing top-level names to ur_dual_sim.egg-info/top_level.txt
+[3.170s] error: package directory 'ur_dual_sim/scripts' does not exist
+[3.220s] Invoked command in '/home/vatsal/ros2_ws/build/ur_dual_sim' returned '1': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/vatsal/ros2_ws/build/ur_dual_sim/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/vatsal/ros2_ws/build/ur_dual_sim/build --no-deps symlink_data

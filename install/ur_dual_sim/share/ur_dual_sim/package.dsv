@@ -1,0 +1,15 @@
+source;share/ur_dual_sim/hook/path.ps1
+source;share/ur_dual_sim/hook/path.dsv
+source;share/ur_dual_sim/hook/path.sh
+source;share/ur_dual_sim/hook/pythonpath.ps1
+source;share/ur_dual_sim/hook/pythonpath.dsv
+source;share/ur_dual_sim/hook/pythonpath.sh
+source;share/ur_dual_sim/hook/pythonscriptspath.ps1
+source;share/ur_dual_sim/hook/pythonscriptspath.dsv
+source;share/ur_dual_sim/hook/pythonscriptspath.sh
+source;share/ur_dual_sim/hook/ament_prefix_path.ps1
+source;share/ur_dual_sim/hook/ament_prefix_path.dsv
+source;share/ur_dual_sim/hook/ament_prefix_path.sh
+source;../../build/ur_dual_sim/share/ur_dual_sim/hook/pythonpath_develop.ps1
+source;../../build/ur_dual_sim/share/ur_dual_sim/hook/pythonpath_develop.dsv
+source;../../build/ur_dual_sim/share/ur_dual_sim/hook/pythonpath_develop.sh

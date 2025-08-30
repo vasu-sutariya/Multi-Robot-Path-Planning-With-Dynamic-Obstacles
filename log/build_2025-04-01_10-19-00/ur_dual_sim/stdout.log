@@ -1,0 +1,38 @@
+running develop
+Removing /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/ur-dual-sim.egg-link (link to .)
+running egg_info
+writing ../../build/ur_dual_sim/ur_dual_sim.egg-info/PKG-INFO
+writing dependency_links to ../../build/ur_dual_sim/ur_dual_sim.egg-info/dependency_links.txt
+writing entry points to ../../build/ur_dual_sim/ur_dual_sim.egg-info/entry_points.txt
+writing requirements to ../../build/ur_dual_sim/ur_dual_sim.egg-info/requires.txt
+writing top-level names to ../../build/ur_dual_sim/ur_dual_sim.egg-info/top_level.txt
+reading manifest file '../../build/ur_dual_sim/ur_dual_sim.egg-info/SOURCES.txt'
+writing manifest file '../../build/ur_dual_sim/ur_dual_sim.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/vatsal/ros2_ws/build/ur_dual_sim/build
+creating /home/vatsal/ros2_ws/build/ur_dual_sim/build/lib
+creating /home/vatsal/ros2_ws/build/ur_dual_sim/build/lib/ur_dual_sim
+copying ur_dual_sim/__init__.py -> /home/vatsal/ros2_ws/build/ur_dual_sim/build/lib/ur_dual_sim
+creating /home/vatsal/ros2_ws/build/ur_dual_sim/build/lib/scripts
+copying scripts/move_robots.py -> /home/vatsal/ros2_ws/build/ur_dual_sim/build/lib/scripts
+copying scripts/__init__.py -> /home/vatsal/ros2_ws/build/ur_dual_sim/build/lib/scripts
+running install
+running install_lib
+creating /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/scripts
+copying /home/vatsal/ros2_ws/build/ur_dual_sim/build/lib/scripts/move_robots.py -> /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/scripts
+copying /home/vatsal/ros2_ws/build/ur_dual_sim/build/lib/scripts/__init__.py -> /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/scripts
+creating /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/ur_dual_sim
+copying /home/vatsal/ros2_ws/build/ur_dual_sim/build/lib/ur_dual_sim/__init__.py -> /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/ur_dual_sim
+byte-compiling /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/scripts/move_robots.py to move_robots.cpython-312.pyc
+byte-compiling /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/scripts/__init__.py to __init__.cpython-312.pyc
+byte-compiling /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/ur_dual_sim/__init__.py to __init__.cpython-312.pyc
+running install_data
+copying resource/ur_dual_sim -> /home/vatsal/ros2_ws/install/ur_dual_sim/share/ament_index/resource_index/packages
+copying package.xml -> /home/vatsal/ros2_ws/install/ur_dual_sim/share/ur_dual_sim
+copying launch/dual_ur.launch.py -> /home/vatsal/ros2_ws/install/ur_dual_sim/share/ur_dual_sim/launch
+running install_egg_info
+Copying ../../build/ur_dual_sim/ur_dual_sim.egg-info to /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/ur_dual_sim-0.0.1-py3.12.egg-info
+running install_scripts
+Installing move_robots script to /home/vatsal/ros2_ws/install/ur_dual_sim/bin
+writing list of installed files to '/home/vatsal/ros2_ws/build/ur_dual_sim/install.log'

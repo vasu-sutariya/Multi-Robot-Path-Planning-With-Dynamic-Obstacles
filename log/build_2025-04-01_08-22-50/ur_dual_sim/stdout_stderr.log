@@ -1,0 +1,13 @@
+running develop
+running egg_info
+writing ur_dual_sim.egg-info/PKG-INFO
+writing dependency_links to ur_dual_sim.egg-info/dependency_links.txt
+writing requirements to ur_dual_sim.egg-info/requires.txt
+writing top-level names to ur_dual_sim.egg-info/top_level.txt
+reading manifest file 'ur_dual_sim.egg-info/SOURCES.txt'
+writing manifest file 'ur_dual_sim.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/vatsal/ros2_ws/install/ur_dual_sim/lib/python3.12/site-packages/ur-dual-sim.egg-link (link to .)
+
+Installed /home/vatsal/ros2_ws/build/ur_dual_sim
+running symlink_data
