@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 
 import rclpy
-import heapq
+
 import matplotlib.pyplot as plt
 from mpl_toolkits.mplot3d import Axes3D
 from rclpy.node import Node
 from sensor_msgs.msg import JointState
 from geometry_msgs.msg import TransformStamped, Point
 from visualization_msgs.msg import Marker
+
+
+import heapq
 import math
 import time
 import numpy as np
@@ -16,6 +19,8 @@ from tf_transformations import quaternion_from_euler, quaternion_from_matrix, qu
 import threading
 import socket
 import time
+import random
+
 ROBOT_IP_UR3 = "192.168.0.50"  # Change this to match your setup
 PORT = 30003  # UR10 secondary interface port
 ROBOT_IP_UR10e = "192.168.0.51"
@@ -34,11 +39,14 @@ class PP:
 class Cylinder:
     def __init__(self, position, direction, length, diameter, robot_type, link_id):
         self.position = np.array(position)  # Center point
-        self.direction = np.array(direction)  # Unit vector
+        self.direction = np.array(direction) / np.linalg.norm(direction)  # Unit vector
         self.length = length
         self.radius = diameter / 2
         self.robot_type = robot_type
         self.link_id = link_id
+        # Compute endpoints for finite cylinder testing
+        self.start = self.position - (self.direction * self.length / 2)
+        self.end = self.position + (self.direction * self.length / 2)
 
 class RobotMover(Node):
     def __init__(self):
@@ -211,6 +219,166 @@ class RobotMover(Node):
         t.transform.rotation.w = q[3]
 
         self.tf_broadcaster.sendTransform(t)
+
+    def plucker_coordinates(self, start, direction, length):
+        """Compute Plücker coordinates for a line defined by start point and direction."""
+        direction = direction / np.linalg.norm(direction)  # Ensure unit vector
+        end = start + direction * length
+        s = direction  # Unit direction vector
+        moment = np.cross(start, s)
+        return s, moment
+
+    def dual_vector_dot(self, s1, m1, s2, m2):
+        """Compute dual vector dot product to get angle and distance between lines."""
+        cos_theta = np.dot(s1, s2)
+        sin_theta = np.linalg.norm(np.cross(s1, s2))
+        d = (np.dot(m1, s2) + np.dot(m2, s1)) / (sin_theta if sin_theta > 1e-6 else 1e-6)
+        return cos_theta, sin_theta, d
+
+    def dual_vector_cross(self, s1, m1, s2, m2):
+        """Compute dual vector cross product to get common normal direction."""
+        n = np.cross(s1, s2)
+        sin_theta = np.linalg.norm(n)
+        if sin_theta > 1e-6:
+            n = n / sin_theta
+        return n, sin_theta
+
+    def infinite_cylinder_collision(self, cyl1, cyl2):
+        """Check if infinite cylinders collide (distance <= sum of radii)."""
+        s1, m1 = self.plucker_coordinates(cyl1.start, cyl1.direction, cyl1.length)
+        s2, m2 = self.plucker_coordinates(cyl2.start, cyl2.direction, cyl2.length)
+        cos_theta, sin_theta, d = self.dual_vector_dot(s1, m1, s2, m2)
+        
+        # Handle parallel case
+        if abs(cos_theta) > 1 - 1e-6:  # Parallel (cos_theta ≈ ±1)
+            return abs(d) <= (cyl1.radius + cyl2.radius)
+        
+        # Non-parallel case
+        if abs(sin_theta) < 1e-6:  # Lines intersect (d ≈ 0)
+            return True  # Proceed to finite testing
+        return abs(d) <= (cyl1.radius + cyl2.radius)
+
+    def parallel_finite_collision(self, cyl1, cyl2):
+        """Check collision for parallel finite cylinders by testing segment overlap."""
+        s1 = cyl1.direction
+        p1_start, p1_end = cyl1.start, cyl1.end
+        p2_start, p2_end = cyl2.start, cyl2.end
+        
+        # Project endpoints of cyl2 onto cyl1's axis
+        t1 = np.dot(p2_start - p1_start, s1)
+        t2 = np.dot(p2_end - p1_start, s1)
+        
+        # Check if projections overlap
+        t_min, t_max = min(t1, t2), max(t1, t2)
+        if t_max < 0 or t_min > cyl1.length:
+            return False  # No overlap
+        
+        # Confirm distance (already checked in infinite test, but verify)
+        d = np.linalg.norm(np.cross(p2_start - p1_start, s1)) / np.linalg.norm(s1)
+        return d <= (cyl1.radius + cyl2.radius)
+
+    def find_closest_points(self, cyl1, cyl2):
+        """Find closest points on cylinder axes and their parameters."""
+        p1, p2 = cyl1.start, cyl2.start
+        s, w = cyl1.direction * cyl1.length, cyl2.direction * cyl2.length
+        n = np.cross(s, w)
+        n_norm = np.linalg.norm(n)
+        if n_norm < 1e-6:
+            return None, None, None, None  # Parallel case handled separately
+        
+        n = n / n_norm
+        t1 = np.dot(np.cross(p2 - p1, w), n) / n_norm
+        t2 = np.dot(np.cross(p2 - p1, s), n) / n_norm
+        
+        point1 = p1 + t1 * s
+        point2 = p2 + t2 * w
+        return point1, point2, t1, t2
+
+    def on_testing(self, cyl1, cyl2, point1, point2, t1, t2):
+        """Perform On testing for finite cylinders (one or both points on segments)."""
+        s = cyl1.direction * cyl1.length
+        if 0 <= t2 <= 1:  # point2 is on cyl2
+            # Find closest point on cyl1 to point2
+            t3 = np.dot(point2 - cyl1.start, s) / np.dot(s, s)
+            p1 = cyl1.start + t3 * s
+            if np.linalg.norm(point2 - p1) > (cyl1.radius + cyl2.radius):
+                return False
+            
+            # Direct search for closest point on cyl2's edge
+            tp2_prime = self.direct_search(cyl1, cyl2, point2, t2)
+            t3_prime = np.dot(tp2_prime - cyl1.start, s) / np.dot(s, s)
+            p1_prime = cyl1.start + t3_prime * s
+            
+            if 0 < t3_prime < 1 and np.linalg.norm(tp2_prime - p1_prime) <= cyl1.radius:
+                return True
+            return False  # Further end testing could be added if needed
+        return False
+
+    def direct_search(self, cyl1, cyl2, tp2, t2):
+        """Direct search to find closest point on cyl2's edge to cyl1's axis."""
+        s = cyl1.direction
+        w = cyl2.direction
+        if abs(np.dot(s, w)) < 1 - 1e-6:  # Non-perpendicular
+            plane_normal = s
+            plane_point = tp2
+            t = np.dot(plane_point - cyl1.start, s) / np.dot(s, s)
+            start_point = cyl1.start + t * s
+        else:
+            n = np.cross(s, w)
+            start_point = tp2 + n / np.linalg.norm(n) * cyl2.radius
+        
+        # Simple approximation: return start point (full search requires iterative optimization)
+        return start_point
+
+    def off_testing(self, cyl1, cyl2, point1, point2, t1, t2):
+        """Perform Off testing for finite cylinders (both points off segments)."""
+        s = cyl1.direction * cyl1.length
+        tp1 = cyl1.start if t1 < 0 else cyl1.end
+        d = np.linalg.norm(point2 - tp1)
+        if d > (cyl1.radius + cyl2.radius):
+            return False
+        # Swap cylinders and retry On testing
+        return self.on_testing(cyl2, cyl1, point2, point1, t2, t1)
+
+    def finite_cylinder_collision(self, cyl1, cyl2):
+        """Check collision for finite cylinders, handling parallel and non-parallel cases."""
+        s1, m1 = self.plucker_coordinates(cyl1.start, cyl1.direction, cyl1.length)
+        s2, m2 = self.plucker_coordinates(cyl2.start, cyl2.direction, cyl2.length)
+        cos_theta, sin_theta, d = self.dual_vector_dot(s1, m1, s2, m2)
+        
+        # Parallel case
+        if abs(cos_theta) > 1 - 1e-6:
+            return self.parallel_finite_collision(cyl1, cyl2)
+        
+        # Non-parallel case
+        point1, point2, t1, t2 = self.find_closest_points(cyl1, cyl2)
+        if point1 is None:  # Parallel case (shouldn't reach here)
+            return False
+        
+        # Case 1: On-On (both points on segments)
+        if 0 <= t1 <= 1 and 0 <= t2 <= 1:
+            return True  # Collision confirmed (distance checked in infinite test)
+        
+        # Case 2: On-Off or Off-On
+        if 0 <= t1 <= 1 or 0 <= t2 <= 1:
+            return self.on_testing(cyl1, cyl2, point1, point2, t1, t2)
+        
+        # Case 3: Off-Off
+        return self.off_testing(cyl1, cyl2, point1, point2, t1, t2)
+
+    def cylinder_collision_2(self, cyl1: Cylinder, cyl2: Cylinder) -> bool:
+        """Check if two cylinders collide using the two-stage algorithm from Ketchel and Larochelle."""
+        # Skip collision check for same robot and adjacent links
+        if cyl1.robot_type == cyl2.robot_type and abs(cyl1.link_id - cyl2.link_id) <= 1:
+            return False
+        
+        # Stage 1: Infinite cylinder testing
+        if not self.infinite_cylinder_collision(cyl1, cyl2):
+            return False
+        
+        # Stage 2: Finite cylinder testing
+        return self.finite_cylinder_collision(cyl1, cyl2)
+
 
 
 
@@ -515,7 +683,7 @@ class RobotMover(Node):
         n = ax * d6 - px
         R = math.sqrt(m**2 + n**2)
         if R < abs(d4):
-            print("theta 1 error : R < d4")
+            #print("theta 1 error : R < d4")
             return 0
         theta1_options = [
             math.atan2(m, n) - math.atan2(d4, math.sqrt(R**2 - d4**2)),
@@ -528,7 +696,7 @@ class RobotMover(Node):
             # θ (two solutions: wrist up/down)
             arg = ax * s1 - ay * c1
             if abs(arg) > 1:
-                print("theta 5 error : arg > 1")
+                #print("theta 5 error : arg > 1")
                 continue
             theta5_options = [math.acos(arg), -math.acos(arg)]
 
@@ -548,7 +716,7 @@ class RobotMover(Node):
                 # θ (two solutions: elbow up/down)
                 D = (m**2 + n**2 - a2**2 - a3**2) / (2 * abs(a2) * abs(a3))
                 if abs(D) > 1.01:  # Relaxed boundary
-                    print("theta 3 error : D > 1")
+                    #print("theta 3 error : D > 1")
                     return 0
                 D = max(min(D, 1.0), -1.0)
                 theta3_options = [math.acos(D), -math.acos(D)]
@@ -568,7 +736,7 @@ class RobotMover(Node):
                     ) - theta2 - theta3
 
                     solutions.append([theta1, theta2, theta3, theta4, theta5, theta6])
-
+        print(solutions)
         return solutions
 
     def is_links_colliding_with_obs(self, joint_angles: list, robot_type: str) -> bool:
@@ -643,7 +811,7 @@ class RobotMover(Node):
             return 0
         if solutions == 0:
             return True
-            print(solutions)
+            #print(solutions)
         sol = solutions[5]
         for obs in self.obstacles:
             center = obs['center']
@@ -666,65 +834,315 @@ class RobotMover(Node):
     
 
     # 3D A* Path Planning
-    def a_star_3d(self, start, goal,  robot_type, grid_size,  step_size=0.2):
-        # Directions: 6-connectivity (up, down, left, right, forward, backward)
-        directions = [(step_size, 0, 0), (-step_size, 0, 0), 
-                      (0, step_size, 0), (0, -step_size, 0), 
-                      (0, 0, step_size), (0, 0, -step_size)]
+    
+    def a_star_3d(self, start, goal, robot_type, grid_size, step_size=0.2):
+        # Record start time
+        start_time = time.time()
         
-        # Initialize open and closed lists
+        directions = [(0, 0, step_size), (step_size, 0, 0), (-step_size, 0, 0),
+                      (0, step_size, 0), (0, -step_size, 0), (0, 0, -step_size)]
         open_list = []
-        closed_set = set()
-        
-        # Create start node
-        start = tuple(np.round(np.array(start) / step_size) * step_size)  # Snap to grid
-        goal = tuple(np.round(np.array(goal) / step_size) * step_size)    # Snap to grid
+        closed_list = set()  # Use set for O(1) lookup
+        start = tuple(np.round(np.array(start) / step_size) * step_size)
+        goal = tuple(np.round(np.array(goal) / step_size) * step_size)
         start_node = PP(start, g=0, h=np.linalg.norm(np.array(start) - np.array(goal)))
         heapq.heappush(open_list, start_node)
+        node_count = 1  # Start with 1 node (the start node)
         
         while open_list:
-            
-            # Get node with lowest f score
             current = heapq.heappop(open_list)
             current_pos = np.array(current.pos)
-            
-            # Check if close enough to goal (within step_size)
-            if np.linalg.norm(current_pos - np.array(goal)) <= step_size:
-                print("W")
+            print(current_pos)
+            if np.linalg.norm(current_pos - np.array(goal)) <= step_size * 2:
                 path = []
                 while current:
                     path.append(current.pos)
                     current = current.parent
-                return path[::-1]  # Reverse path
-             
-            # Add to closed set
-            closed_set.add(current.pos)
-            
-            # Explore neighbors
+                # Calculate and log time taken and node count
+                end_time = time.time()
+                time_taken = end_time - start_time
+                self.get_logger().info(f"A* path planning completed in {time_taken:.4f} seconds with {node_count} nodes sampled")
+                return path[::-1], time_taken
+            closed_list.add(current.pos)
             for direction in directions:
                 neighbor_pos = tuple(np.round((current_pos + direction) / step_size) * step_size)
                 x, y, z = neighbor_pos
-                
-                # Check bounds and obstacles
-                if (-2 <= x <= grid_size[0] and -2 <= y <= grid_size[1] and -2 <= z <= grid_size[2] and
-                    
-                    not self.is_in_obstacle(neighbor_pos , robot_type) and neighbor_pos not in closed_set):
-                     
-                    # Calculate costs
-                    g = current.g + step_size  # Cost per step
+                print("NEIGHBOR: ", neighbor_pos)
+                if not self.is_in_obstacle(neighbor_pos, robot_type) and neighbor_pos not in closed_list:
+                    g = current.g + step_size
                     h = np.linalg.norm(np.array(neighbor_pos) - np.array(goal))
-                    
-                    # Check if neighbor is already in open list
+                    print("G :", g)
+                    print("H: ", h)
+                    print("F :", g + h)
                     neighbor = PP(neighbor_pos, g, h)
-                    neighbor.parent = current
-                    
-                    # If neighbor is in open list with higher f, skip
-                    if any(n.pos == neighbor_pos and n.f <= neighbor.f for n in open_list):
-                        continue
-                    
-                    heapq.heappush(open_list, neighbor)
+                    # Check if neighbor is already in open_list with lower g
+                    for open_node in open_list:
+                        if open_node.pos == neighbor.pos and open_node.g <= neighbor.g:
+                            break
+                    else:
+                        neighbor.parent = current
+                        heapq.heappush(open_list, neighbor)
+                        node_count += 1  # Increment node count
+        # Calculate and log time taken and node count for failed path
+        end_time = time.time()
+        time_taken = end_time - start_time
+        self.get_logger().info(f"A* path planning failed after {time_taken:.4f} seconds with {node_count} nodes sampled")
+        return None, time_taken
+
+    def rrt_3d(self, start, goal, robot_type, grid_size, step_size=0.2, max_iterations=10000, goal_bias=0.1):
+        # Record start time
+        start_time = time.time()
         
-        return None  # No path found
+        # Initialize tree with start node
+        start = tuple(np.round(np.array(start) / step_size) * step_size)
+        goal = tuple(np.round(np.array(goal) / step_size) * step_size)
+        tree = [(start, None)]  # List of (position, parent_index) tuples
+        grid_size = np.array(grid_size)
+        node_count = 1  # Start with 1 node (the start node)
+        
+        for i in range(max_iterations):
+            # Sample a random point (with goal bias)
+            if random.random() < goal_bias:
+                rand_point = np.array(goal)
+            else:
+                rand_point = np.random.uniform([0, 0, 0], grid_size)
+            rand_point = tuple(np.round(rand_point / step_size) * step_size)
+            
+            # Find nearest node in the tree
+            nearest_idx = min(range(len(tree)), 
+                             key=lambda j: np.linalg.norm(np.array(tree[j][0]) - np.array(rand_point)))
+            nearest_pos = np.array(tree[nearest_idx][0])
+            
+            # Compute new point towards random point
+            direction = np.array(rand_point) - nearest_pos
+            dist = np.linalg.norm(direction)
+            if dist < 1e-6:
+                continue
+            direction = direction / dist
+            new_pos = nearest_pos + direction * step_size
+            new_pos = tuple(np.round(new_pos / step_size) * step_size)
+            
+            # Check if the segment is collision-free
+            if not self.is_in_obstacle(new_pos, robot_type):
+                # Add new node to tree
+                tree.append((new_pos, nearest_idx))
+                node_count += 1  # Increment node count
+                
+                # Check if close to goal
+                if np.linalg.norm(np.array(new_pos) - np.array(goal)) <= step_size * 2:
+                    # Trace back the path
+                    path = []
+                    curr_idx = len(tree) - 1
+                    while curr_idx is not None:
+                        path.append(tree[curr_idx][0])
+                        curr_idx = tree[curr_idx][1]
+                    path.append(goal)  # Ensure goal is included
+                    # Calculate and log time taken and node count
+                    end_time = time.time()
+                    time_taken = end_time - start_time
+                    self.get_logger().info(f"RRT path planning completed in {time_taken:.4f} seconds with {node_count} nodes sampled")
+                    return path[::-1], time_taken
+        
+        # Calculate and log time taken and node count for failed path
+        end_time = time.time()
+        time_taken = end_time - start_time
+        self.get_logger().info(f"RRT path planning failed after {time_taken:.4f} seconds with {node_count} nodes sampled")
+        return None, time_taken
+
+    def rrt_star_3d(self, start, goal, robot_type, grid_size, step_size=0.025, max_iterations=10000, goal_bias=0.1, rewire_radius=0.1):
+        """
+        RRT* path planning in 3D space.
+        
+        Args:
+            start: Tuple (x, y, z) for start position.
+            goal: Tuple (x, y, z) for goal position.
+            robot_type: String ('ur3' or 'ur10e').
+            grid_size: Tuple (x_max, y_max, z_max) for workspace bounds.
+            step_size: Float, maximum distance for each extension (meters).
+            max_iterations: Int, maximum number of iterations.
+            goal_bias: Float, probability of sampling the goal.
+            rewire_radius: Float, radius for rewiring nearby nodes.
+        
+        Returns:
+            path: List of (x, y, z) waypoints, or None if no path found.
+            time_taken: Float, time taken for planning.
+        """
+        start_time = time.time()
+        
+        # Initialize tree with start node
+        start = tuple(np.round(np.array(start) / step_size) * step_size)
+        goal = tuple(np.round(np.array(goal) / step_size) * step_size)
+        tree = [(start, None, 0.0)]  # (position, parent_index, cost_from_start)
+        grid_size = np.array(grid_size)
+        node_count = 1
+        
+        for _ in range(max_iterations):
+            # Sample a random point
+            if random.random() < goal_bias:
+                rand_point = np.array(goal)
+            else:
+                rand_point = np.random.uniform([0, 0, 0], grid_size)
+            rand_point = tuple(np.round(rand_point / step_size) * step_size)
+            
+            # Find nearest node
+            nearest_idx = min(range(len(tree)), 
+                             key=lambda i: np.linalg.norm(np.array(tree[i][0]) - np.array(rand_point)))
+            nearest_pos = np.array(tree[nearest_idx][0])
+            nearest_cost = tree[nearest_idx][2]
+            
+            # Extend towards random point
+            direction = np.array(rand_point) - nearest_pos
+            dist = np.linalg.norm(direction)
+            if dist < 1e-6:
+                continue
+            direction = direction / dist
+            new_pos = nearest_pos + direction * min(step_size, dist)
+            new_pos = tuple(np.round(new_pos / step_size) * step_size)
+            
+            # Check collision
+            if self.is_in_obstacle(new_pos, robot_type):
+                continue
+            
+            # Find nearby nodes within rewire_radius
+            nearby_indices = [i for i in range(len(tree))
+                             if np.linalg.norm(np.array(tree[i][0]) - np.array(new_pos)) <= rewire_radius]
+            
+            # Choose best parent (minimize cost)
+            min_cost = float('inf')
+            best_parent_idx = nearest_idx
+            new_cost = nearest_cost + np.linalg.norm(np.array(new_pos) - nearest_pos)
+            
+            for idx in nearby_indices:
+                pos = np.array(tree[idx][0])
+                cost = tree[idx][2]
+                dist_to_new = np.linalg.norm(pos - np.array(new_pos))
+                if cost + dist_to_new < min_cost and not self.is_in_obstacle(pos, robot_type):
+                    min_cost = cost + dist_to_new
+                    best_parent_idx = idx
+                    new_cost = min_cost
+            
+            # Add new node
+            tree.append((new_pos, best_parent_idx, new_cost))
+            node_count += 1
+            
+            # Rewire nearby nodes
+            for idx in nearby_indices:
+                if idx == best_parent_idx:
+                    continue
+                pos = np.array(tree[idx][0])
+                curr_cost = tree[idx][2]
+                dist_to_new = np.linalg.norm(pos - np.array(new_pos))
+                if new_cost + dist_to_new < curr_cost and not self.is_in_obstacle(pos, robot_type):
+                    tree[idx] = (tree[idx][0], len(tree) - 1, new_cost + dist_to_new)
+            
+            # Check if goal is reachable
+            if np.linalg.norm(np.array(new_pos) - np.array(goal)) <= step_size:
+                goal_idx = len(tree) - 1
+                path = []
+                curr_idx = goal_idx
+                while curr_idx is not None:
+                    path.append(tree[curr_idx][0])
+                    curr_idx = tree[curr_idx][1]
+                path = path[::-1]  # Reverse to start -> goal
+                
+                end_time = time.time()
+                time_taken = end_time - start_time
+                self.get_logger().info(f"RRT* path planning completed in {time_taken:.4f} seconds with {node_count} nodes sampled")
+                return path, time_taken
+        
+        end_time = time.time()
+        time_taken = end_time - start_time
+        self.get_logger().info(f"RRT* path planning failed after {time_taken:.4f} seconds with {node_count} nodes sampled")
+        return None, time_taken    
+ 
+
+    def rrt_connect_3d(self, start, goal, robot_type, grid_size, step_size=0.2, max_iterations=10000, goal_bias=0.1):
+        # Record start time
+        start_time = time.time()
+        
+        # Initialize trees
+        start = tuple(np.round(np.array(start) / step_size) * step_size)
+        goal = tuple(np.round(np.array(goal) / step_size) * step_size)
+        tree_start = [(start, None)]  # (position, parent_index)
+        tree_goal = [(goal, None)]    # (position, parent_index)
+        grid_size = np.array(grid_size)
+        node_count = 2  # Start and goal nodes
+        
+        for i in range(max_iterations):
+            # Alternate between trees
+            for tree_a, tree_b in [(tree_start, tree_goal), (tree_goal, tree_start)]:
+                # Sample a random point (with goal bias)
+                if random.random() < goal_bias:
+                    rand_point = np.array(tree_b[0][0])  # Root of other tree
+                else:
+                    rand_point = np.random.uniform([0, 0, 0], grid_size)
+                rand_point = tuple(np.round(rand_point / step_size) * step_size)
+                
+                # Find nearest node in tree_a
+                nearest_idx = min(range(len(tree_a)), 
+                                key=lambda j: np.linalg.norm(np.array(tree_a[j][0]) - np.array(rand_point)))
+                nearest_pos = np.array(tree_a[nearest_idx][0])
+                
+                # Extend towards random point
+                direction = np.array(rand_point) - nearest_pos
+                dist = np.linalg.norm(direction)
+                if dist < 1e-6:
+                    continue
+                direction = direction / dist
+                new_pos = nearest_pos + direction * step_size
+                new_pos = tuple(np.round(new_pos / step_size) * step_size)
+                
+                # Check if extension is collision-free
+                if not self.is_in_obstacle(new_pos, robot_type):
+                    tree_a.append((new_pos, nearest_idx))
+                    node_count += 1
+                    
+                    # Try to connect to tree_b
+                    nearest_b_idx = min(range(len(tree_b)), 
+                                      key=lambda j: np.linalg.norm(np.array(tree_b[j][0]) - np.array(new_pos)))
+                    nearest_b_pos = np.array(tree_b[nearest_b_idx][0])  # Fixed: use nearest_b_idx
+                    direction_b = new_pos - nearest_b_pos
+                    dist_b = np.linalg.norm(direction_b)
+                    if dist_b < 1e-6:
+                        continue
+                    direction_b = direction_b / dist_b
+                    connect_pos = nearest_b_pos + direction_b * step_size
+                    connect_pos = tuple(np.round(connect_pos / step_size) * step_size)
+                    
+                    # Check if connection is collision-free
+                    if not self.is_in_obstacle(connect_pos, robot_type):
+                        tree_b.append((connect_pos, nearest_b_idx))
+                        node_count += 1
+                        
+                        # Check if trees are close enough to connect
+                        if np.linalg.norm(np.array(new_pos) - np.array(connect_pos)) <= step_size:
+                            # Trace paths from connection point
+                            path_start = []
+                            curr_idx = len(tree_a) - 1
+                            while curr_idx is not None:
+                                path_start.append(tree_a[curr_idx][0])
+                                curr_idx = tree_a[curr_idx][1]
+                            
+                            path_goal = []
+                            curr_idx = len(tree_b) - 1
+                            while curr_idx is not None:
+                                path_goal.append(tree_b[curr_idx][0])
+                                curr_idx = tree_b[curr_idx][1]
+                            
+                            # Combine paths
+                            path = path_start[::-1] + path_goal
+                            
+                            # Calculate and log time taken and node count
+                            end_time = time.time()
+                            time_taken = end_time - start_time
+                            self.get_logger().info(f"RRT-Connect path planning completed in {time_taken:.4f} seconds with {node_count} nodes sampled")
+                            return path, time_taken
+        
+        # Calculate and log time taken and node count for failed path
+        end_time = time.time()
+        time_taken = end_time - start_time
+        self.get_logger().info(f"RRT-Connect path planning failed after {time_taken:.4f} seconds with {node_count} nodes sampled")
+        return None, time_taken
 
     # Visualization (scatter points for grid cells in rectangular cuboids)
     def visualize_path(self, start, goal, path , grid_size):
@@ -926,10 +1344,11 @@ def main(args=None):
     #node.move_real_robot('ur10e', [0, -math.pi/2, -1.75, 0, 0, 0.0], s_UR10e, s_UR3)
     print("done")
 '''
+    '''
     grid_size = (2, 2, 2)  # 10x10x10 meters
     
     # Define step size (meters)
-    step_size = 0.1 # Move 0.2 meters per step
+    step_size = 0.1# Move 0.2 meters per step
     
     # Define start and goal points
     start = (-0.1, -0.0, 0.1)
@@ -938,7 +1357,7 @@ def main(args=None):
     # Define obstacles as variable-size cubes: {'center': (x, y, z), 'size': edge_length}
     node.obstacles = [
         {'center': (0.0, 0.4, 0.1), 'size': (0.2, 0.1, 0.2)},   
-         
+        
     ]
     node.move_robot('ur3', [0,-0, 0, 0,math.pi/2,0])
     # Ensure start and goal are not in obstacles
@@ -950,15 +1369,21 @@ def main(args=None):
         return
      
     # Run A* algorithm
-    path = node.a_star_3d(start, goal, 'ur10e',grid_size , step_size)
+    path, time_taken = node.a_star_3d(start, goal, 'ur10e', grid_size, step_size)
+    #path, time_taken = node.rrt_3d(start, goal, 'ur10e', grid_size, step_size)
+    #path, time_taken = node.rrt_connect_3d(start, goal, 'ur10e', grid_size, step_size)
+    #path, time_taken = node.rrt_star_3d(start, goal, 'ur10e', grid_size, step_size)
     
     # Visualize
     if path:
         print("Path found with", len(path), "steps")
-        node.visualize_path(start, goal, path , grid_size)
+        print(f"Time taken: {time_taken:.4f} seconds")
+        node.visualize_path(start, goal, path, grid_size)
     else:
         print("No path found!")
-        node.visualize_path(start, goal, None  ,grid_size)
+        print(f"Time taken: {time_taken:.4f} seconds")
+        node.visualize_path(start, goal, None, grid_size)
+         
     
 
 
@@ -984,6 +1409,8 @@ def main(args=None):
         time.sleep(0.2)
 
     '''
+    node.move_robot('ur3', [0,0,0,0,0,0])
+    '''
     T_desired = np.eye(4)
     T_desired[:3, 3] = [-0.5,0,0.1]
     # Convert RPY to rotation matrix
@@ -992,9 +1419,10 @@ def main(args=None):
 
 
     solutions = node.inverse_kinematics(T_desired, 'ur3')
-    print(solutions)  
-    node.move_robot('ur3', solutions[5])
-    time.sleep(5)
+    for solution in solutions:
+         
+        node.move_robot('ur3', solution)
+        time.sleep(5)
 
     #s_UR10e, s_UR3 =node.connect_to_robots(ROBOT_IP_UR10e,ROBOT_IP_UR3,PORT)
     #node.move_real_robot('ur10e',  solutions[1], s_UR10e, s_UR3)
